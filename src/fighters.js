@@ -119,10 +119,11 @@ function drawHead(ctx, def, cx, cy, flash, elapsed = 0, facing = 1, expression =
  * Draws an articulated 1991 arcade pixel-art fighter onto a 2D canvas context.
  * Local coordinates assume fighter faces right (+X); flipped automatically when f.facing < 0.
  */
-export function drawFighter(ctx, f, defOverride = null) {
+export function drawFighter(ctx, f, defOverride = null, stageIndex = 0) {
   if (!ctx || !f) return;
   const def = defOverride || getFighterById(f.id);
   const c = def.colors;
+  const outfitStage = Math.max(0, Math.min(2, Math.floor(stageIndex) || 0));
   const flash = Boolean(f.hitFlash > 0);
   const elapsed = f.animTime || 0;
   const scale = def.id === 'iron' ? 1.12 : def.id === 'kira' ? 0.96 : 1.0;
@@ -435,6 +436,21 @@ export function drawFighter(ctx, f, defOverride = null) {
   drawLimb(ctx, fElbowX, fElbowY, fHandX, fHandY, limbW, skin, skinShade);
   px(ctx, fHandX - gloveW / 2, fHandY - gloveH / 2, gloveW, gloveH, gloveColor);
   px(ctx, fHandX - gloveW / 2 + 1, fHandY - gloveH / 2 + 1, Math.max(2, gloveW - 4), 2, accentBright);
+
+  if (outfitStage >= 1) {
+    const wrapColor = flash ? PALETTE.white : c.accent;
+    px(ctx, torsoLeft + 2, torsoTop + 8, torsoW - 4, 4, wrapColor);
+    px(ctx, torsoLeft + 4, torsoTop + 9, torsoW - 8, 1, flash ? PALETTE.white : c.accentBright);
+    px(ctx, fHandX - 6, fHandY - 5, 4, 8, wrapColor);
+  }
+  if (outfitStage >= 2 && !flash) {
+    // Later arcade bouts add visible scuffs and torn seams to the same outfit.
+    px(ctx, torsoLeft + 2, torsoTop + torsoH - 13, 4, 3, PALETTE.slateDark);
+    px(ctx, torsoLeft + 5, torsoTop + torsoH - 10, 3, 2, outfitShade);
+    px(ctx, torsoLeft + torsoW - 6, torsoTop + 5, 3, 2, PALETTE.slateDark);
+    px(ctx, torsoLeft + torsoW - 4, torsoTop + 7, 2, 2, outfitShade);
+    px(ctx, torsoLeft + torsoW - 3, torsoTop + torsoH - 8, 4, 2, c.accent);
+  }
 
   // Impact smear accent on active melee strike
   if (f.movePhase === 'active' && (pose === 'punch' || pose === 'crouchPunch' || pose === 'special' && def.specialType === 'surge')) {

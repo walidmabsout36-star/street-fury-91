@@ -1190,11 +1190,15 @@ export class StreetFuryGame {
       this._spawnDust(defender.x, GROUND_Y, 10);
       if (!strike.silent) {
         this.audio?.playHit?.(strike.sound);
+        this.audio?.playScream?.();
         if (defender.hp > 0) this.audio?.playKnockdown?.();
       }
     } else {
       defender.hitstunFrames = strike.hitstun;
-      if (!strike.silent) this.audio?.playHit?.(strike.sound);
+      if (!strike.silent) {
+        this.audio?.playHit?.(strike.sound);
+        this.audio?.playGrunt?.();
+      }
     }
   }
 
@@ -1485,8 +1489,8 @@ export class StreetFuryGame {
 
     // Fighters
     if (this.f1 && this.f2) {
-      drawFighter(ctx, this.f1, getFighterById(this.f1.id));
-      drawFighter(ctx, this.f2, getFighterById(this.f2.id));
+      drawFighter(ctx, this.f1, getFighterById(this.f1.id), this.stageIndex);
+      drawFighter(ctx, this.f2, getFighterById(this.f2.id), this.stageIndex);
     }
 
     // Seismic shockwaves
