@@ -466,6 +466,68 @@ export class FightAudio {
     }
   }
 
+  playGrunt() {
+    this._playVocalization('grunt');
+  }
+
+  playScream() {
+    this._playVocalization('scream');
+  }
+
+  _playVocalization(kind) {
+    const ctx = this._getPlayableContext();
+    if (!ctx) return;
+
+    const isScream = kind === 'scream';
+    const start = ctx.currentTime;
+    const duration = isScream ? 0.62 : 0.17;
+    const end = start + duration;
+
+    try {
+      const voice = ctx.createOscillator();
+      const formantLow = ctx.createBiquadFilter();
+      const formantHigh = ctx.createBiquadFilter();
+      const mixLow = ctx.createGain();
+      const mixHigh = ctx.createGain();
+      const envelope = ctx.createGain();
+
+      voice.type = 'sawtooth';
+      voice.frequency.setValueAtTime(isScream ? 170 : 138, start);
+      if (isScream) {
+        voice.frequency.exponentialRampToValueAtTime(340, start + duration * 0.38);
+        voice.frequency.exponentialRampToValueAtTime(205, end);
+      } else {
+        voice.frequency.exponentialRampToValueAtTime(82, end);
+      }
+
+      formantLow.type = 'bandpass';
+      formantLow.frequency.value = isScream ? 680 : 760;
+      formantLow.Q.value = 4;
+      formantHigh.type = 'bandpass';
+      formantHigh.frequency.value = isScream ? 1420 : 1180;
+      formantHigh.Q.value = 5;
+      mixLow.gain.value = isScream ? 0.62 : 0.72;
+      mixHigh.gain.value = 0.38;
+      envelope.gain.setValueAtTime(0.001, start);
+      envelope.gain.linearRampToValueAtTime(isScream ? 0.19 : 0.16, start + 0.018);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, end);
+
+      voice.connect(formantLow);
+      voice.connect(formantHigh);
+      formantLow.connect(mixLow);
+      formantHigh.connect(mixHigh);
+      mixLow.connect(envelope);
+      mixHigh.connect(envelope);
+      envelope.connect(this._sfxGain);
+
+      this._autoDisconnect(voice, envelope);
+      voice.start(start);
+      voice.stop(end + 0.015);
+    } catch {
+      // Safe no-op.
+    }
+  }
+
   /**
    * Metallic crisp clank for blocked strikes.
    */

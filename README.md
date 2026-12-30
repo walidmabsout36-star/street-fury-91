@@ -7,8 +7,8 @@ Un jeu de combat d'arcade 1v1 style 1991 (CPS-1 / Neo Geo) en pixel-art procédu
 - **4 combattants équilibrés** : `RYUJI` (`KARATÉ` · `ONDE`), `VOLT` (`BOXE` · `ÉLAN`), `KIRA` (`KICKBOX` · `VORTEX`) et `IRON` (`COLOSSE` · `SÉISME`), chacun avec sa pose, sa palette, ses statistiques (`FOR`, `VIT`, `PV`) et son coup spécial renforcé à 100 % de jauge.
 - **3 arènes d'arcade** : `PORT DE NUIT`, `TOIT CRÉPUSCULE` et `DOJO LANTERNE`, enchaînées en échelle Arcade (`1J vs CPU`) avec 3 niveaux de difficulté (`FACILE`, `NORMAL`, `DIF.`).
 - **Mode 2 joueurs local** : affrontement direct (`2J LOCAL`) sur le même clavier.
-- **Sensations d'arcade 1991** : rounds au meilleur des 3 (`99` s), garde arrière avec dégâts de blocage, balayette basse, *hitstop*, secousse d'écran, barres de vie avec jauge fantôme, compteur de combos et combat démo IA vs IA sur l'écran titre.
-- **Audio Web Audio FM/CPS-1** : effets de coups, parades, spéciaux, gong de round, K.O. et 3 musiques rythmées propres à chaque arène.
+- **Sensations d'arcade 1991** : rounds au meilleur des 3 (`99` s), garde arrière avec dégâts de blocage, balayette basse, *hitstop*, secousse d'écran, barres de vie avec jauge fantôme, compteur de combos et combat démo IA vs IA sur l'écran titre. Les tenues gagnent des bandes de combat puis des traces d'usure au fil des arènes de l'échelle Arcade.
+- **Audio Web Audio FM/CPS-1** : effets de coups, parades, spéciaux, grognements et cris synthétisés à l'impact, gong de round, K.O. et 3 musiques rythmées propres à chaque arène.
 - **Statistiques locales** : suivi persistant (`localStorage`) des victoires, défaites, meilleur combo et titres d'arcade.
 
 ## Commandes
